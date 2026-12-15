@@ -98,3 +98,120 @@ Presenter - презентер содержит основную логику п
 `emit<T extends object>(event: string, data?: T): void` - инициализация события. При вызове события в метод передается название события и объект с данными, который будет использован как аргумент для вызова обработчика.  
 `trigger<T extends object>(event: string, context?: Partial<T>): (data: T) => void` - возвращает функцию, при вызове которой инициализируется требуемое в параметрах событие с передачей в него данных из второго параметра.
 
+### Данные.
+
+#### Интерфейс IProduct
+Интерфейс, описывающий типы данных для продуктов
+Состав:
+id - строка
+description - строка
+image - строка
+title - строка
+category - строка
+price - число или null (цены может не быть)
+
+#### Интерфейс IBuyer
+Интерфейс, описывающий типы данных для покупателя
+Состав:
+payment - TPayment
+email - строка
+phone - строка
+address - строка
+
+#### Интерфейс IFormErrors
+Интерфейс, описывающий типы данных для формы покупателя
+Состав:
+payment? - строка
+address? - строка
+phone? - строка
+email? - строка
+
+#### Интерфейс IProductsResponse
+Интерфейс, описывающий объект при GET-запросе
+Состав:
+items - IProduct[]
+
+#### Интерфейс IOrderRequest
+Интерфейс, описывающий объект при POST-запросе
+Состав:
+totalPrise - число
+items - массив строк
+
+#### Интерфейс IOrderResponse
+Интерфейс, описывающий объект который сервер возвращает
+id - строка
+total - число
+
+#### Класс Products
+Класс для хранения товаров, которые можно купить в приложении
+
+Конструктор:  
+`constructor(products: IProduct[], product: IProduct)` - В конструктор передается массив данных всех карточек, а так же выбранный товар.
+
+Поля класса:  
+`protected _products: IProduct[]` - массив данных всех карточек  
+`protected _product: IProduct | null` - выбранный товар
+
+Методы класса: 
+`setProducts(): void` - сохранение массива товаров
+`getProducts(IProduct[]): IProduct[]` - получение массива товаров из модели
+`getProductById(id: sting): IProduct` - получение одного товара по его id
+`setProduct(): void ` - сохранение товара для подробного отображения
+`getProduct(): IProduct` - получение товара для подробного отображения
+
+#### Класс Basket
+Класс для хранения товаров, которые пользователь выбрал для покупки. Использует интерфейс IProduct.
+
+Конструктор:  
+`constructor(items: IProduct[])` - В конструктор передается массив всех выбранных карточек.
+
+Поля класса:  
+`protected _items: IProduct[]` - массив всех выбранных карточек.  
+
+Методы класса: 
+`getItems(): IProduct[]` - получение массива товаров, которые находятся в корзине.
+`addItem(item: IProduct): void` - добавление товара, который был получен в параметре, в массив корзины.
+`removeItem(item: IProduct): void` - удаление товара, полученного в параметре из массива корзины.
+`clear(): void` - очистка корзины.
+`getTotalPrice(): number` - получение стоимости всех товаров в корзине.
+`getCount(): number` - получение количества товаров в корзине.
+`hasItem(id: string): boolean` - проверка наличия товара в корзине по его id, полученного в параметр метода.
+
+
+#### Класс Buyer
+Класс для хранения данные покупателя, которые тот должен указать при оформлении заказа.
+
+Конструктор:  
+`constructor(buyer: IBuyer)` - В конструктор передается покупатель.
+
+Поля класса:  
+`protected _payment: TPayment` - вид оплаты.
+`protected _address: string` - адреc.
+`protected _phone: string` - телефон.
+`protected _email: string` - email.
+
+Методы класса:
+Методы для сохранени данных в модели:
+`setPayment(value: TPayment): void`
+`setAddress(value: string): void`
+`setPhone(value: string): void`
+`setEmail(value: string): void`
+
+`getData(): IBuyer` - получение всех данных покупателя.
+`clear(): void` - очистка данных покупателя.
+`validate(): IFormErrors` - валидация данных.
+
+##### Слой коммуникации
+
+###### Класс LarekApi
+Класс для взаимодействия с сервером
+
+Конструктор:
+`constructor(api: IApi)` - В конструктор передается экземпляр IApi.
+
+Поля класса:  
+`protected _api: IApi` - экземпляр IApi.
+
+Методы класса: 
+`getProducts(): Promise<IProductListResponse>` - Получения массива с товарами.
+`createOrder(order: IOrderRequest): Promise<IOrderResponse>` - Отправка данных заказа.
