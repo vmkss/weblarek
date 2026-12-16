@@ -5,10 +5,7 @@ export class Products {
   protected _products: IProduct[] = [];
   protected _product: IProduct | null = null;
 
-  constructor(products: IProduct[] = [], product: IProduct | null = null) {
-    this._products = products;
-    this._product = product;
-  }
+  constructor() {}
 
   setProducts(items: IProduct[]): void {
     this._products = items;
@@ -27,6 +24,18 @@ export class Products {
   }
 
   getProduct(): IProduct | null {
-    return this._product;
+    if (!this._product) {
+      return null;
+    }
+
+    const actualProduct = this.getProductById(this._product.id);
+    if (!actualProduct) {
+      this._product = null; // Сбрасываем выбор, если товар удалён из каталога
+      return null;
+    }
+
+    this._product = actualProduct;
+    return actualProduct;
   }
+
 }

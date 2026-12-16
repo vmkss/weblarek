@@ -3,9 +3,7 @@ import { IProduct } from '../../types/index';
 export class Basket {
   protected _items: IProduct[] = [];
 
-  constructor(items: IProduct[] = []) {
-    this._items = items;
-  }
+  constructor() {}
 
   getItems(): IProduct[] {
     return this._items;

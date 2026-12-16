@@ -23,19 +23,15 @@ export interface IBuyer {
   email: string;
 }
 
-export interface IFormErrors {
-  payment?: string;
-  address?: string;
-  phone?: string;
-  email?: string;
-}
+export type IFormErrors = Partial<Record<keyof IBuyer, string>>;
 
 export interface IProductsResponse {
+  total: number;
   items: IProduct[];
 }
 
 export interface IOrderRequest extends IBuyer {
-  totalPrise: number;
+  total: number;
   items: string[];
 }
 

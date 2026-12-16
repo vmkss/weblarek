@@ -119,23 +119,22 @@ email - строка
 phone - строка
 address - строка
 
+TPayment - 'card' | 'cash' | ''
+
 #### Интерфейс IFormErrors
 Интерфейс, описывающий типы данных для формы покупателя
-Состав:
-payment? - строка
-address? - строка
-phone? - строка
-email? - строка
+Состав берется из IBuyer с помощью `Partial<Record<keyof IBuyer, string>>`
 
 #### Интерфейс IProductsResponse
 Интерфейс, описывающий объект при GET-запросе
 Состав:
+total - число
 items - IProduct[]
 
 #### Интерфейс IOrderRequest
 Интерфейс, описывающий объект при POST-запросе
 Состав:
-totalPrise - число
+total - число
 items - массив строк
 
 #### Интерфейс IOrderResponse
@@ -146,25 +145,23 @@ total - число
 #### Класс Products
 Класс для хранения товаров, которые можно купить в приложении
 
-Конструктор:  
-`constructor(products: IProduct[], product: IProduct)` - В конструктор передается массив данных всех карточек, а так же выбранный товар.
+Конструктор класса не принимает параметров
 
 Поля класса:  
 `protected _products: IProduct[]` - массив данных всех карточек  
 `protected _product: IProduct | null` - выбранный товар
 
 Методы класса: 
-`setProducts(): void` - сохранение массива товаров
-`getProducts(IProduct[]): IProduct[]` - получение массива товаров из модели
+`setProducts(IProduct[]): void` - сохранение массива товаров
+`getProducts(): IProduct[]` - получение массива товаров из модели
 `getProductById(id: sting): IProduct` - получение одного товара по его id
-`setProduct(): void ` - сохранение товара для подробного отображения
+`setProduct(IProduct | null): void ` - сохранение товара для подробного отображения
 `getProduct(): IProduct` - получение товара для подробного отображения
 
 #### Класс Basket
 Класс для хранения товаров, которые пользователь выбрал для покупки. Использует интерфейс IProduct.
 
-Конструктор:  
-`constructor(items: IProduct[])` - В конструктор передается массив всех выбранных карточек.
+Конструктор класса не принимает параметров.
 
 Поля класса:  
 `protected _items: IProduct[]` - массив всех выбранных карточек.  
@@ -181,9 +178,6 @@ total - число
 
 #### Класс Buyer
 Класс для хранения данные покупателя, которые тот должен указать при оформлении заказа.
-
-Конструктор:  
-`constructor(buyer: IBuyer)` - В конструктор передается покупатель.
 
 Поля класса:  
 `protected _payment: TPayment` - вид оплаты.
@@ -214,5 +208,5 @@ total - число
 `protected _api: IApi` - экземпляр IApi.
 
 Методы класса: 
-`getProducts(): Promise<IProductListResponse>` - Получения массива с товарами.
+`getProducts(): Promise<IProductResponse>` - Получения массива с товарами.
 `createOrder(order: IOrderRequest): Promise<IOrderResponse>` - Отправка данных заказа.
