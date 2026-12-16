@@ -30,7 +30,7 @@ export class Products {
 
     const actualProduct = this.getProductById(this._product.id);
     if (!actualProduct) {
-      this._product = null; // Сбрасываем выбор, если товар удалён из каталога
+      this._product = null;
       return null;
     }
 
