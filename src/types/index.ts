@@ -37,5 +37,5 @@ export interface IOrderRequest extends IBuyer {
 
 export interface IOrderResponse {
   id: string;
-  total: string;
+  total: number;
 }

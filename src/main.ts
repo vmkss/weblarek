@@ -46,6 +46,14 @@ if (firstProduct) {
   console.log('После удаления товара:', basketModel.getItems());
 }
 
+productsModel.getProducts().forEach(item => {
+  basketModel.addItem(item)
+})
+
+console.log('До очистки корзины:', basketModel.getItems());
+basketModel.clear();
+console.log('После очистки корзины:', basketModel.getItems()); 
+
 // Проверка Buyer
 const buyerModel = new Buyer();
 
@@ -63,11 +71,10 @@ buyerModel.clear();
 console.log('После очистки:', buyerModel.getData());
 
 // Проверка получения данных от сервера
-const productsModelServer = new Products();
 try {
   const apiProductsServer = await api.getProducts();
-  productsModelServer.setProducts(apiProductsServer.items);
-  console.log('Массив товаров из каталога от сервера:', productsModelServer.getProducts());
+  productsModel.setProducts(apiProductsServer.items);
+  console.log('Массив товаров из каталога от сервера:', productsModel.getProducts());
 
 } catch (error) {
   console.error('Ошибка при загрузке каталога товаров:', error);
